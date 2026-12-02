@@ -11,7 +11,7 @@ const perfil1: Perfil = {
     correo: " juan@gmail.com",
     activo: true
 };
-console.log(Perfil 1: ${perfil1.nombre}, ${perfil1.edad}, ${perfil1.correo}, ${perfil1.activo});
+console.log(`Perfil 1: ${perfil1.nombre}, ${perfil1.edad}, ${perfil1.correo}, ${perfil1.activo}`);
 
 interface Producto{
     id: number;
@@ -27,7 +27,7 @@ const producto1: Producto = {
     disponible: true,
 };
 
-console.log(Producto 1: ${producto1.nombre}, Precio: $${producto1.precio}, Disponible: ${producto1.disponible});
+console.log(`Producto 1: ${producto1.nombre}, Precio: $${producto1.precio}, Disponible: ${producto1.disponible}`);
 
 const producto2: Producto = {
     id: 2,
@@ -36,10 +36,10 @@ const producto2: Producto = {
     disponible: false,
 };
 
-console.log(Producto 2: ${producto2.nombre}, Precio: $${producto2.precio}, Disponible: ${producto2.disponible});
+console.log(`Producto 2: ${producto2.nombre}, Precio: $${producto2.precio}, Disponible: ${producto2.disponible}`);
 
 const productos: Array<Producto> = [producto1, producto2];
 console.log("Lista de productos:");
 productos.forEach((producto) => {
-    console.log(Nombre: ${producto.nombre}, Precio: $${producto.precio}, Disponible: ${producto.disponible});
+    console.log(`Nombre: ${producto.nombre}, Precio: $${producto.precio}, Disponible: ${producto.disponible}`);
 });
