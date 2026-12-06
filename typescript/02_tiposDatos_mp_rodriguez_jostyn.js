@@ -1,0 +1,14 @@
+"use strict";
+const tienda = "FOUNDSHOEZ";
+const modelo = "DVS Comanche";
+const precio = 85;
+const cantidad = 2;
+const disponible = true;
+const tallas = [38, 39, 40, 41, 42];
+const producto = [modelo, precio];
+const vendedor = "Jostyn";
+const subtotal = precio * cantidad;
+console.log(`Tienda: ${tienda}, vendedor: ${vendedor}`);
+console.log(`Producto: ${producto[0]}, precio: $${producto[1]}`);
+console.log(`Disponible: ${disponible}, tallas: ${tallas}`);
+console.log(`Compra de ${cantidad} pares: $${subtotal.toFixed(2)}`);
