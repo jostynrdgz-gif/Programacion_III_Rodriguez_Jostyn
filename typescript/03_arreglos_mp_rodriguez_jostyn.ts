@@ -1,0 +1,31 @@
+const tallas: number[] = [38, 39, 40, 41, 42];
+const marcas: Array<string> = ["Adidas", "DVS", "DC"];
+const disponibilidad: boolean[] = [true, false, true];
+console.log("Primera talla:", tallas[0]);
+console.log("Segunda marca:", marcas[1]);
+console.log("Tercer modelo disponible:", disponibilidad[2]);
+tallas[2] = 43;
+marcas.push("Vans");
+disponibilidad.pop();
+console.log("Tallas actualizadas:", tallas);
+console.log("Marcas:", marcas, "Cantidad:", marcas.length);
+console.log("Disponibilidad:", disponibilidad);
+
+type Zapato = {
+    id: number;
+    nombre: string;
+    precio: number;
+    stock: number;
+};
+const zapato1: Zapato = { id: 1, nombre: "Adidas Campus", precio: 90, stock: 5 };
+const zapato2: Zapato = { id: 2, nombre: "DVS Comanche", precio: 85, stock: 0 };
+const zapato3: Zapato = { id: 3, nombre: "DC Stag", precio: 80, stock: 3 };
+const catalogo: Zapato[] = [zapato1, zapato2, zapato3];
+console.log("Catálogo FOUNDSHOEZ:", catalogo);
+console.log("Nombre del primer modelo:", zapato1.nombre);
+console.log("Precio del segundo modelo:", zapato2.precio);
+console.log("Stock del tercer modelo:", zapato3.stock);
+const disponibles: Zapato[] = catalogo.filter(zapato => zapato.stock > 0);
+const nombres: string[] = catalogo.map(zapato => zapato.nombre);
+console.log("Modelos que se pueden vender:", disponibles);
+console.log("Nombres del catálogo:", nombres);
