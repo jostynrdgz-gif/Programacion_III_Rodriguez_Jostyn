@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Resistance - práctica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Saludo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/saludo/Jostyn"
+      }
+    },
+    {
+      "name": "Suma",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/suma?numero1=8&numero2=4"
+      }
+    },
+    {
+      "name": "Calculadora",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/practica/calculadora",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero1\": 12,\n  \"numero2\": 3,\n  \"operacion\": \"division\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Tabla",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/tabla/7/10"
+      }
+    },
+    {
+      "name": "Triángulo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/triangulo/8/5"
+      }
+    },
+    {
+      "name": "Promedio",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/practica/promedio",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeros\": [\n    8,\n    9,\n    10\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Estudiante",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/practica/promedio/estudiante",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Vega\",\n  \"nota1\": 8,\n  \"nota2\": 10,\n  \"nota3\": 9\n}"
+        }
+      }
+    },
+    {
+      "name": "Estadísticas",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/practica/estadisticas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeros\": [\n    1,\n    3,\n    5,\n    7\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "FizzBuzz",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/fizzbuzz/20"
+      }
+    },
+    {
+      "name": "Palíndromo",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/practica/palindromo",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"texto\": \"Reconocer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cabecera",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/practica/cabecera"
+      }
+    }
+  ]
+}
