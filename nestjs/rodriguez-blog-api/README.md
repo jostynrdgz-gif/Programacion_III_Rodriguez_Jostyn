@@ -1,98 +1,113 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Rodriguez Blog API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+**Proyecto de Programación III — Jostyn Rodríguez**
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+API REST desarrollada como parte de las prácticas de NestJS. El objetivo es administrar el contenido de un blog desde el servidor y almacenar los datos en PostgreSQL. El proyecto organiza las operaciones de usuarios, categorías y publicaciones en módulos independientes.
 
-## Description
+## Funcionalidades
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Registro, consulta, actualización, desactivación y eliminación de usuarios.
+- Administración de categorías mediante identificadores y nombres de URL (`slug`).
+- Creación y edición de publicaciones vinculadas a una categoría y, opcionalmente, a un autor.
+- Validación de solicitudes con DTO y almacenamiento del hash de las contraseñas mediante bcrypt.
+- Colecciones de Postman para probar las operaciones de la API.
 
-## Project setup
+## Herramientas
 
-```bash
-$ npm install
-```
+| Tecnología | Uso |
+| --- | --- |
+| NestJS | Servidor, controladores y servicios |
+| TypeScript | Tipado y organización del código |
+| TypeORM | Entidades y consultas a la base de datos |
+| PostgreSQL | Almacenamiento de usuarios y contenido |
+| Postman | Pruebas manuales de los endpoints |
 
-## Compile and run the project
+## Instalación y configuración
+
+Desde la raíz del repositorio, ingresar a la carpeta del proyecto e instalar las dependencias.
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cd nestjs/rodriguez-blog-api
+npm ci
 ```
 
-## Run tests
+Crear una base de datos local en PostgreSQL y un archivo `.env` en la carpeta de la API. Completar los valores con las credenciales de la instancia local.
+
+```dotenv
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASS=tu_contrasena_local
+DB_NAME=rodriguez_blog
+DB_SYNCHRONIZE=true
+DB_SSL=false
+```
+
+`DB_SYNCHRONIZE=true` permite crear las tablas durante las prácticas en una base de datos de desarrollo.
+
+Iniciar el servidor con recarga automática.
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run start:dev
 ```
 
-## Deployment
+La URL base es `http://localhost:3000/api`.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Rutas principales
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+| Método | Ruta | Operación |
+| --- | --- | --- |
+| `GET` | `/api/users` | Listar usuarios |
+| `POST` | `/api/users` | Registrar un usuario |
+| `PATCH` | `/api/users/:id/desactivar` | Desactivar un usuario |
+| `GET` | `/api/categories` | Listar categorías |
+| `POST` | `/api/categories` | Crear una categoría |
+| `GET` | `/api/categories/slug/:slug` | Buscar una categoría por slug |
+| `GET` | `/api/posts` | Listar publicaciones |
+| `POST` | `/api/posts` | Crear una publicación |
+| `GET` | `/api/posts/slug/:slug` | Buscar una publicación por slug |
+
+Los tres recursos también permiten consultar, editar con `PATCH` y eliminar con `DELETE` mediante su `:id`.
+
+### Ejemplo de uso
+
+Para crear una categoría de contenido, enviar una solicitud `POST` a `/api/categories` con el siguiente cuerpo JSON.
+
+```json
+{
+  "name": "Desarrollo web",
+  "description": "Apuntes y prácticas de programación"
+}
+```
+
+El identificador de la categoría devuelto por la API se puede utilizar como `categoryId` al crear publicaciones.
+
+## Pruebas con Postman
+
+Importar las colecciones del proyecto y usar los identificadores obtenidos en las respuestas para las consultas y actualizaciones.
+
+- [Usuarios](docs/postman/users.postman_collection.json)
+- [Categorías](docs/postman/categories.postman_collection.json)
+- [Publicaciones](docs/postman/posts.postman_collection.json)
+
+Para ejecutar las pruebas unitarias y compilar el proyecto:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm test -- --runInBand
+npm run build
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Organización del código
 
-## Resources
+```text
+src/
+├── users/       Gestión de usuarios y contraseñas
+├── categories/  Categorías del contenido
+├── posts/       Publicaciones y relaciones
+├── auth/        Módulo base para autenticación
+├── app.module.ts
+└── main.ts
+```
 
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+El módulo de autenticación sirve como punto de partida para futuras prácticas. Actualmente las operaciones de la API se enfocan en el CRUD, las relaciones entre entidades y la validación de datos.
