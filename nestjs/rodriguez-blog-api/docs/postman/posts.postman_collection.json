@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Rodriguez Blog - Posts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear publicación",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/posts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Nuevos modelos de skate\",\n  \"content\": \"Conoce los nuevos modelos de FOUNDSHOEZ.\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"published\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Consultar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/{{id}}"
+      }
+    },
+    {
+      "name": "Consultar slug",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/slug/nuevos-modelos-de-skate"
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/posts/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"published\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/posts/{{id}}"
+      }
+    }
+  ]
+}

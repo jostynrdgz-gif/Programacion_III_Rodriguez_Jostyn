@@ -1,7 +1,13 @@
 // src/users/dto/create-user.dto.ts
 import {
-  IsBoolean, IsEmail, IsIn, IsOptional,
-  IsString, Matches, MaxLength, MinLength,
+  IsBoolean,
+  IsEmail,
+  IsIn,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+  MinLength,
 } from 'class-validator';
 
 export class CreateUserDto {
@@ -9,7 +15,8 @@ export class CreateUserDto {
   @MinLength(3, { message: 'El usuario debe tener al menos 3 caracteres' })
   @MaxLength(50)
   @Matches(/^[a-zA-Z0-9_.-]+$/, {
-    message: 'El usuario solo admite letras, números, guion, guion bajo y punto',
+    message:
+      'El usuario solo admite letras, números, guion, guion bajo y punto',
   })
   username!: string;
 
@@ -23,7 +30,9 @@ export class CreateUserDto {
   password!: string;
 
   @IsOptional()
-  @IsIn(['user', 'admin'], { message: 'El rol debe ser user o admin' })
+  @IsIn(['user', 'admin', 'readonly'], {
+    message: 'El rol debe ser user, admin o readonly',
+  })
   role?: string;
 
   @IsOptional()
