@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Resistance - Veh\u00edculos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/vehiculos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"PBA-1234\",\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Corolla\",\n  \"anio\": 2020,\n  \"color\": \"Gris\",\n  \"precio\": 15000,\n  \"disponible\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehiculos"
+      }
+    },
+    {
+      "name": "Filtrar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehiculos?disponible=true&ordenarPor=precio"
+      }
+    },
+    {
+      "name": "Resumen",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehiculos/resumen"
+      }
+    },
+    {
+      "name": "Consultar placa",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehiculos/placa/PBA-1234"
+      }
+    },
+    {
+      "name": "Consultar ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehiculos/{{id}}"
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/vehiculos/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"disponible\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Reemplazar",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/vehiculos/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"PBA-1234\",\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Corolla\",\n  \"anio\": 2020,\n  \"color\": \"Gris\",\n  \"precio\": 15000,\n  \"disponible\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/vehiculos/{{id}}"
+      }
+    }
+  ]
+}
