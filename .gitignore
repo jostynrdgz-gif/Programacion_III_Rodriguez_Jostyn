@@ -1,10 +1,10 @@
-==========================================
+#==========================================
 
-Dependencias (Cualquier nivel / subcarpeta)
+#Dependencias (Cualquier nivel / subcarpeta)
 
-==========================================
+#==========================================
 
-/node_modules/
+node_modules/
 /.pnp
 /.pnp.js
 /.yarn/cache/
@@ -13,11 +13,11 @@ Dependencias (Cualquier nivel / subcarpeta)
 /.yarn/install-state.gz
 /.pnpm-store/
 
-==========================================
+#==========================================
 
-Logs y depuración
+#Logs y depuración
 
-==========================================
+#==========================================
 
 /logs/
 /*.log

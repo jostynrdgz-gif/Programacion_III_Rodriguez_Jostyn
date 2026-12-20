@@ -1,0 +1,32 @@
+"use strict";
+console.log("Enumeraciones en TypeScript");
+var Color;
+(function (Color) {
+    Color["Rojo"] = "Rojo";
+    Color["Verde"] = "Verde";
+    Color["Azul"] = "Azul";
+})(Color || (Color = {}));
+const colorFavorito = Color.Verde;
+console.log(`color favorito es: ${colorFavorito}`);
+var Estado;
+(function (Estado) {
+    Estado[Estado["activo"] = 1] = "activo";
+    Estado[Estado["Inactivo"] = 2] = "Inactivo";
+    Estado[Estado["Pendiente"] = 3] = "Pendiente";
+})(Estado || (Estado = {}));
+const estadoActual = Estado.activo;
+console.log(`estado actual es: ${estadoActual}`);
+console.log("unidades en typeScript");
+const id1 = 123;
+console.log(`ID 1: ${id1}`);
+const id2 = "abc123";
+console.log(`ID 2: ${id2}`);
+const resultado1 = "Exitoso";
+console.log(`Resultado 1: ${resultado1}`);
+console.log("uniones literal type en TypeScript");
+const direccion1 = "Norte";
+console.log(`Direccion 1: ${direccion1}`);
+const direccion2 = "Este";
+console.log(`Direccion 2: ${direccion2}`);
+const dato = 4;
+console.log(`valor del dado: ${dato}`);

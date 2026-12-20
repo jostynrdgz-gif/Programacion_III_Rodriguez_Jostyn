@@ -1,0 +1,14 @@
+const stockRecibido: string = "15";
+const paresNuevos: number = 5;
+const stock1: number = parseInt(stockRecibido, 10) + paresNuevos;
+const stock2: number = +stockRecibido + paresNuevos;
+const stock3: number = Number(stockRecibido) + paresNuevos;
+console.log("Stock con parseInt:", stock1);
+console.log("Stock con operador +:", stock2);
+console.log("Stock con Number:", stock3);
+const stockTexto: string = stock3.toString();
+console.log("Stock convertido a texto:", stockTexto, typeof stockTexto);
+const precioRecibido: string = "85.50";
+const precio: number = parseFloat(precioRecibido);
+const cantidad: number = 2;
+console.log(`Total por ${cantidad} pares: $${(precio * cantidad).toFixed(2)}`);
